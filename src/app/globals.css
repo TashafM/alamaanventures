@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* Palette: trust navy + premium gold (ui-ux-pro-max "Banking/Traditional Finance") + warm Najdi sand */
+@theme {
+  --color-navy-950: #0a1120;
+  --color-navy-900: #0f1b33;
+  --color-navy-800: #1b2a47;
+  --color-navy-700: #334155;
+  --color-brand: #1e3a8a;
+  --color-gold: #9a5d06; /* AA on white & sand */
+  --color-gold-soft: #d6ab55; /* AA on navy */
+  --color-sand: #f4ede2;
+  --color-sand-dark: #e7dac4;
+  --color-paper: #fbf8f3;
+  --color-line: #e8e0d2;
+  --color-muted: #4b5567;
+
+  --font-sans: var(--font-geist), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geist), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-rise: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-marquee: marquee 35s linear infinite;
+}
+
+@keyframes marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html[lang="ar"] {
+  --font-sans: var(--font-arabic), var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-arabic), var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-navy-900);
+}
+
+/* Headings & subheadings: -2% tracking. Arabic gets none (tracking breaks letter joining). */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.02em;
+  }
+  [dir="rtl"] :is(h1, h2, h3, h4) {
+    letter-spacing: normal;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* Saudi geometric lattice: 8-point khatam stars, tiled. */
+.girih {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23d6ab55' stroke-opacity='.22' stroke-width='1'%3E%3Crect x='18' y='18' width='28' height='28'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Cpath d='M0 0l18 18M64 0L46 18M0 64l18-18M64 64L46 46M32 0v12M32 64V52M0 32h12M64 32H52'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+/* Same lattice in navy for light backgrounds. */
+.girih-dark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%230f1b33' stroke-opacity='.07' stroke-width='1'%3E%3Crect x='18' y='18' width='28' height='28'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Cpath d='M0 0l18 18M64 0L46 18M0 64l18-18M64 64L46 46M32 0v12M32 64V52M0 32h12M64 32H52'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+/* Scroll reveal is driven by Motion (components/motion.tsx). `data-motion` is set before paint only when
+   JS runs and the user hasn't asked for reduced motion, so content is never hidden without JS. */
+[data-motion] .reveal {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
