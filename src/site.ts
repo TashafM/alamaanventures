@@ -3,7 +3,9 @@
 export const site = {
   name: "Al Amaan Ventures",
   nameAr: "الأمان للاستثمار",
-  url: "https://alamaanventures.com", // TODO: confirm domain
+  // Vercel sets this at build time to the production domain (the custom domain once added, else *.vercel.app),
+  // so canonical/OG/sitemap URLs always point at a live host.
+  url: process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://alamaanventures.vercel.app",
   email: "info@alamaanventures.com", // TODO
   phone: "+966 50 000 0000", // TODO
   whatsapp: "966500000000", // TODO: digits only, with country code
