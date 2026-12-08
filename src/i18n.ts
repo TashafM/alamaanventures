@@ -30,7 +30,7 @@ export function pageMeta(lang: Lang, path: string, title: string, description: s
     openGraph: {
       title,
       description,
-      siteName: site.name,
+      siteName: lang === "ar" ? site.nameAr : site.name,
       locale: lang === "ar" ? "ar_SA" : "en_US",
       type: "website",
       url: `/${lang}${path || "/"}`,
