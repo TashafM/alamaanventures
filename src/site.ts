@@ -36,5 +36,8 @@ export const photos: Record<string, { src: string | null; hint: string }> = {
   "real-estate": { src: "https://images.unsplash.com/photo-1699023654953-ce7fd12741fb?auto=format&fit=crop&w=1600&q=80", hint: "Modern Riyadh office tower or villa exterior" },
 };
 
+/** Hero photo sized for the 1200×630 share cards. JPG because the OG renderer can't decode WebP/AVIF. */
+export const ogPhoto = `${photos.hero.src!.split("?")[0]}?fm=jpg&fit=crop&w=1200&h=630&q=75`;
+
 export const waLink = (text: string) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
